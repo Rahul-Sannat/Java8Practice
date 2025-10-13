@@ -259,6 +259,9 @@ public class StreamPractice {
 //        }
 //        result.trim();
 //        System.out.println(result);
+//        String[] str1 = str.split(" ");
+//        String str2 = Arrays.stream(str1).map(ch -> str.charAt(0)).collect(Collectors.joining());
+//        System.out.println(str1);
 
 
         //To reverse a sentence
@@ -1704,7 +1707,305 @@ public class StreamPractice {
 //        System.out.println(removeSpace);
 
         //Find duplicate characters in a string
-        String str = "Java Concept Of The Day";
+//        String str = "Better Butter";
+//        Map<Character, Long> frequency = str.chars().mapToObj(ch -> (char) ch).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        Map<Character, Long> repeated = frequency.entrySet().stream().filter(x -> x.getValue() > 1).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+//        System.out.println(repeated);
+
+        //Check two arrays are equal or not without using in-built methods
+//        int[] arrayOne = {2, 5, 1, 7, 4};
+//        int[] arrayTwo = {2, 5, 1, 7, 4};
+//        boolean flag = true;
+//        if(arrayTwo.length == arrayOne.length) {
+//            for(int i=0; i<=arrayOne.length-1; i++) {
+//                if(arrayOne[i]!=arrayTwo[i]) {
+//                    flag=false;
+//                }
+//            }
+//        } else {
+//            flag=false;
+//        }
+//        if(flag) {
+//            System.out.println("Arrays are equal");
+//        } else {
+//            System.out.println("Arrays are not equal");
+//        }
+
+        //Check two arrays are equal or not using in-built methods
+//        int[] arrayOne = {2, 5, 1, 7, 4};
+//        int[] arrayTwo = {2, 5, 1, 7, 4};
+//        Arrays.sort(arrayOne);
+//        Arrays.sort(arrayTwo);
+//        if(Arrays.equals(arrayOne,arrayTwo)) {
+//            System.out.println("Arrays are equal");
+//        } else {
+//            System.out.println("Arrays are not equal");
+//        }
+
+        //Anagrams
+//        String str = "Mother in law";
+//        String str1 = "Hitler Woman";
+//        String str2 = str.replaceAll("\\s+","");
+//        String str3 = str1.replaceAll("\\s+","");
+//        String str4 = str2.toLowerCase().chars().mapToObj(ch -> String.valueOf((char)ch)).sorted().collect(Collectors.joining());
+//        System.out.println(str4);
+//        String str5 = str3.toLowerCase().chars().mapToObj(ch -> String.valueOf((char)ch)).sorted().collect(Collectors.joining());
+//        System.out.println(str5);
+//        if(str4.equals(str5)) {
+//            System.out.println("Anagrams");
+//        } else {
+//            System.out.println("Not Anagrams");
+//        }
+
+        //Armstrong number
+//        int num = 371;
+//        int count=0;
+//        int sum=0;
+//        for(int i=num; i>0; i/=10) {
+//            count++;
+//        }
+//        for(int j=num; j>0; j/=10) {
+//            int rem = j%10;
+//            sum+=Math.pow(rem,count);
+//        }
+//        if(num==sum) {
+//            System.out.println("Armstrong");
+//        } else {
+//            System.out.println("Not Armstrong");
+//    }
+
+        //How to find duplicates in array
+//        int[] numbers = {4, 7, 2, 4, 9, 7, 1, 3, 2, 5, 7};
+//        Map<Integer, Long> frequency = Arrays.stream(numbers).boxed().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        System.out.println(frequency);
+//        List<Integer> duplicates = frequency.entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry::getKey).collect(Collectors.toList());
+//        System.out.println(duplicates);
+
+        //Remove duplicates from an array
+//        int[] numbers = {4, 7, 2, 4, 9, 7, 1, 3, 2, 5, 7};
+//        int[] removeDuplicates = Arrays.stream(numbers).distinct().toArray();
+//        System.out.println(Arrays.toString(removeDuplicates));
+
+        //Find second largest number
+//        int[] numbers = {4, 7, 2, 4, 9, 7, 1, 3, 2, 5, 7};
+//        OptionalInt secondLargest = Arrays.stream(numbers).sorted().skip(1).findFirst();
+//        System.out.println(secondLargest);
+
+        //Separate even and odd numbers
+//        List<Integer> listOfIntegers = Arrays.asList(71, 18, 42, 21, 67, 32, 95, 14, 56, 87);
+//        List<Integer> evens = listOfIntegers.stream().filter(x -> x%2==0).collect(Collectors.toList());
+//        List<Integer> odds = listOfIntegers.stream().filter(x -> x%2!=0).collect(Collectors.toList());
+//        System.out.println("Evens: " + evens + " Odds: " + odds);
+
+        //Frequency of each character in a string
+//        String inputString = "Java Concept Of The Day";
+//        Map<Character, Long> frequency = inputString.chars().mapToObj(ch -> (char) ch).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        System.out.println(frequency);
+
+        //Find frequency of each element in an array or a list
+//        List<String> stationeryList = Arrays.asList("Pen", "Eraser", "Note Book", "Pen", "Pencil", "Stapler", "Note Book", "Pencil");
+//        Map<String, Long> frequency = stationeryList.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        System.out.println(frequency);
+
+        //Sort the given list of decimals in reverse order
+//        List<Double> decimalList = Arrays.asList(12.45, 23.58, 17.13, 42.89, 33.78, 71.85, 56.98, 21.12);
+//        List<Double> reverse = decimalList.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+//        System.out.println(reverse);
+
+        //Find max and min
+//        List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+//        Integer max = listOfIntegers.stream().sorted(Comparator.reverseOrder()).findFirst().get();
+//        Integer min = listOfIntegers.stream().sorted().findFirst().get();
+//        System.out.println("Max: " + max + " Min: " + min);
+
+        //Merge two unsorted arrays into single sorted array
+//        int[] a = new int[] {4, 2, 5, 1};
+//        int[] b = new int[] {8, 1, 9, 5};
+//        int[] c = IntStream.concat(Arrays.stream(a), Arrays.stream(b)).distinct().toArray();
+//        System.out.println(Arrays.toString(c));
+
+        //Three max and three min numbers
+//        List<Integer> listOfIntegers = Arrays.asList(45, 12, 56, 15, 24, 75, 31, 89);
+//        List<Integer> threeMax = listOfIntegers.stream().sorted(Comparator.reverseOrder()).limit(3).collect(Collectors.toList());
+//        List<Integer> threeMin = listOfIntegers.stream().sorted().limit(3).collect(Collectors.toList());
+//        System.out.println("Three max: " + threeMax + " Three min: " + threeMin);
+
+        //Anagrams
+//        String s1 = "RaceCar";
+//        String s2 = "CarRace";
+//        String s3 = s1.toLowerCase().chars().mapToObj(ch -> String.valueOf((char)ch)).sorted().collect(Collectors.joining());
+//        System.out.println(s3);
+//        String s4 = s2.toLowerCase().chars().mapToObj(ch -> String.valueOf((char)ch)).sorted().collect(Collectors.joining());
+//        if(s3.equals(s4)) {
+//            System.out.println("Anagram");
+//        } else {
+//            System.out.println("Not Anagram");
+//        }
+
+        //Sum of all digits of a number
+//        int n = 15623;
+//        int sum = 0;
+//        for(int i=n; i>0; i/=10) {
+//            int rem = i%10;
+//            sum+=rem;
+//        }
+//        System.out.println(sum);
+
+        //Sort them according to increasing order of their length
+//        List<String> listOfStrings = Arrays.asList("Java", "Python", "C#", "HTML", "Kotlin", "C++", "COBOL", "C");
+//        List<String> increasingLength = listOfStrings.stream().sorted(Comparator.comparing(String::length)).collect(Collectors.toList());
+//        System.out.println(increasingLength);
+
+        //Find sum and avg of all elements
+//        int[] a = new int[] {45, 12, 56, 15, 24, 75, 31, 89};
+//        Integer sum = Arrays.stream(a).sum();
+//        Double avg = Arrays.stream(a).average().getAsDouble();
+//        System.out.println("Sum: " + sum + " Avg: " + avg);
+
+        //Find common elements between two arrays
+//        List<Integer> list1 = Arrays.asList(71, 21, 34, 89, 56, 28);
+//        List<Integer> list2 = Arrays.asList(12, 56, 17, 21, 94, 34);
+////        List<Integer> combinedList = Stream.concat(list1.stream(), list2.stream()).collect(Collectors.toList());
+////        Map<Integer, Long> frequency = combinedList.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+////        List<Integer> entry = frequency.entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry::getKey).collect(Collectors.toList());
+////        System.out.println(entry);
+//        List<Integer> list3 = list1.stream().filter(list2::contains).collect(Collectors.toList());
+//        System.out.println(list3);
+
+        //Reverse each word of a string
+//        String str = "Java Concept Of The Day";
+//        String str1 = Arrays.stream(str.split(" ")).map(ch -> new StringBuilder(ch).reverse()).collect(Collectors.joining(" "));
+//        System.out.println(str1);
+
+        //Sum of first 10 natural numbers
+//        Integer sum = IntStream.range(1, 10).sum();
+//        System.out.println(sum);
+
+
+        //Reverse an integer array
+//        int[] array = new int[] {5, 1, 7, 3, 9, 6};
+////        for(int i= array.length-1; i>=0; i--) {
+////            System.out.print(array[i] + " ");
+////        }
+//        int[] reverse = IntStream.rangeClosed(1, array.length).map(i -> array[array.length-i]).toArray();
+//        System.out.println(Arrays.toString(reverse));
+
+
+        //First 10 even numbers
+//        IntStream.rangeClosed(1, 10).map(x -> x*2).forEach(System.out::println);
+
+        //Most repeated element
+//        List<String> listOfStrings = Arrays.asList("Pen", "Eraser", "Note Book", "Pen", "Pencil", "Pen", "Note Book", "Pencil");
+//        Map<String, Long> frequency = listOfStrings.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        Long maxValue = frequency.values().stream().max(Long::compare).get();
+//        String mostRepeated = frequency.entrySet().stream().filter(x -> x.getValue()==maxValue).map(Map.Entry::getKey).collect(Collectors.joining());
+//        System.out.println(mostRepeated);
+
+        //Palindrome
+//        String str = "ROTATOR";
+//        String str1 = new StringBuilder(str).reverse().toString();
+//        if(str.equals(str1)) {
+//            System.out.println("Palindrome");
+//        } else {
+//            System.out.println("Not Palindrome");
+//        }
+
+        //Strings starting with a number
+//        List<String> listOfStrings = Arrays.asList("One", "2wo", "3hree", "Four", "5ive", "Six");
+//        List<String> withNumber = listOfStrings.stream().filter(x -> Character.isDigit(x.charAt(0))).collect(Collectors.toList());
+//        System.out.println(withNumber);
+
+        //Extract duplicate elements from an array
+//        List<Integer> listOfIntegers = Arrays.asList(111, 222, 333, 111, 555, 333, 777, 222);
+//        Map<Integer, Long> frequency = listOfIntegers.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        List<Integer> duplicates = frequency.entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry::getKey).collect(Collectors.toList());
+//        System.out.println(duplicates);
+
+        //Print duplicate characters in a string
+//        String inputString = "Java Concept Of The Day";
+//        String str = inputString.replaceAll("\\s+","").toLowerCase();
+//        System.out.println(str);
+//        Map<Character, Long> frequency = str.chars().mapToObj(ch -> (char)ch).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+//        List<Character> duplicates = frequency.entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry::getKey).collect(Collectors.toList());
+//        System.out.println(duplicates);
+
+        //First repeated character
+//        String inputString = "Java Concept Of The Day";
+//        String str = inputString.replaceAll("\\s+", "").toLowerCase();
+//        Map<Character, Long> frequency = str.chars().mapToObj(ch -> (char)ch).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new, Collectors.counting()));
+//        System.out.println(frequency);
+//        Character firstRepeated = frequency.entrySet().stream().filter(x -> x.getValue()>1).map(Map.Entry::getKey).findFirst().get();
+//        System.out.println(firstRepeated);
+
+        //Print first 10 odd numbers
+//        IntStream.iterate(1, n->n+2).limit(10).forEach(System.out::println);
+
+        //Print first 10 even numbers
+//        IntStream.iterate(0, n->n+2).limit(10).forEach(System.out::println);
+
+        //Number of male and female employees
+//        Map<String, Long> genders = employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.counting()));
+//        System.out.println(genders);
+
+        //Name of all departments
+//        List<String> departments = employeeList.stream().map(Employee::getDepartment).collect(Collectors.toList());
+//        System.out.println(departments);
+
+        //Avg age of male and female employees
+//        Map<String, Double> avgAge = employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.averagingDouble(Employee::getAge)));
+//        System.out.println(avgAge);
+
+        //Details of highest paid employee
+//        Employee highestPaid = employeeList.stream().sorted(Comparator.comparing(Employee::getSalary).reversed()).findFirst().get();
+//        System.out.println(highestPaid);
+
+        //Names of all employees joined after 2015
+//        List<String> employees = employeeList.stream().filter(x -> x.yearOfJoining > 2015).map(Employee::getName).collect(Collectors.toList());
+//        System.out.println(employees);
+
+        //Number of employees in each department
+//        Map<String, Long> departments = employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+//        System.out.println(departments);
+
+        //Avg salary of each department
+//        Map<String, Double> avgSalary = employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.averagingDouble(Employee::getSalary)));
+//        System.out.println(avgSalary);
+
+        //Details of youngest male employee in Product Development department
+//        Employee youngestEmployee = employeeList.stream().filter(x -> x.gender=="Male" && x.department=="Product Development").sorted(Comparator.comparing(Employee::getAge)).findFirst().get();
+//        System.out.println(youngestEmployee);
+
+        //Most working experience
+//        Employee mostExperience = employeeList.stream().sorted(Comparator.comparing(Employee::getYearOfJoining)).findFirst().get();
+//        System.out.println(mostExperience);
+
+        //Male and female employees are there in the sales and marketing team
+//        Map<String, Long> maleAndFemale = employeeList.stream().filter(x -> x.department=="Sales And Marketing").collect(Collectors.groupingBy(Employee::getGender, Collectors.counting()));
+//        System.out.println(maleAndFemale);
+
+        //Average salary of male and female employees
+//        Map<String, Double> avgSalary = employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.averagingDouble(Employee::getSalary)));
+//        System.out.println(avgSalary);
+
+        //List down the names of all employees in each department
+//        Map<String, List<Employee>> departments = employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment));
+//        Map<String, List<String>> employeeNames = departments.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, entry -> entry.getValue().stream().map(Employee::getName).collect(Collectors.toList())));
+//        System.out.println(employeeNames);
+
+        //What is the average salary and total salary of the whole organization?
+//        Double avgSalary = employeeList.stream().collect(Collectors.averagingDouble(Employee::getSalary));
+//        Double totalSalary = employeeList.stream().collect(Collectors.summingDouble(Employee::getSalary));
+//        System.out.println("Average Salary: " + avgSalary + " Total Salary: " + totalSalary);
+
+        //Who is the oldest employee in the organization? What is his age and which department he belongs to?
+//        Employee oldestEmployee = employeeList.stream().sorted(Comparator.comparing(Employee::getAge).reversed()).findFirst().get();
+//        System.out.println(oldestEmployee.getAge());
+//        System.out.println(oldestEmployee.getDepartment());
+
+//        String inputString = "Java Concept Of The Day";
+//        String[] str = inputString.split(" ");
+//        String str1 = Arrays.stream(str).sorted(Comparator.comparing(String::length).reversed()).findFirst().get();
+//        System.out.println(str1);
     }
 
 
